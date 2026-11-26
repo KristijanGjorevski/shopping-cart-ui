@@ -40,72 +40,76 @@ const Header = () => {
     }
 
     return (
-        <header className="bg-white shadow-md p-4 flex justify-between items-center">
+        <header className="relative z-10 border-b border-emerald-950/10 bg-white/90 px-4 py-4 shadow-sm backdrop-blur sm:px-6">
+            <div className="mx-auto flex max-w-7xl items-center justify-between">
 
-            <h1 className='text-2xl font-bold text-gray-950'>
-                ShopMate
-            </h1>
+                <a href="/" className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight text-emerald-950">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-lg text-emerald-800">S</span>
+                    ShopMate
+                </a>
 
-            <div className="relative" ref={cartRef}>
-                <button
-                    type="button"
-                    aria-label="Toggle cart"
-                    className="cursor-pointer"
-                    onClick={() => setisCartOpen(!isCartOpen)}
-                >
-                    <FaShoppingCart color="black" className="text-2xl text-gray-700" />
-                    {
-                        itemCount > 0 && (
-                            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
-                                {itemCount}
-                            </span>
-                        )
-                    }
-                </button>
+                <div className="relative" ref={cartRef}>
+                    <button
+                        type="button"
+                        aria-label="Toggle cart"
+                        aria-expanded={isCartOpen}
+                        className="relative flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-100"
+                        onClick={() => setisCartOpen(!isCartOpen)}
+                    >
+                        <FaShoppingCart className="text-base text-emerald-800" />
+                        <span className="hidden sm:inline">Your bag</span>
+                        {
+                            itemCount > 0 && (
+                                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-xs font-bold text-white">
+                                    {itemCount}
+                                </span>
+                            )
+                        }
+                    </button>
                 {isCartOpen && (
-                    <div className="absolute right-0 mt-3 w-96 max-w-[calc(100vw-2rem)] bg-white border border-gray-200 rounded-xl shadow-xl z-50 overflow-hidden">
+                    <div className="absolute right-0 mt-3 w-96 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-emerald-950/10 bg-white shadow-2xl shadow-emerald-950/15">
 
-                        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-                            <h2 className="text-gray-900 font-semibold text-lg">Your Cart</h2>
-                            <span className="text-sm text-gray-500">
+                        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                            <h2 className="text-lg font-bold text-slate-900">Your bag</h2>
+                            <span className="text-sm text-slate-500">
                                 {itemCount} {itemCount === 1 ? 'item' : 'items'}
                             </span>
                         </div>
 
                         {cart.length == 0 ? (
-                            <div className="flex flex-col items-center gap-2 px-5 py-10 text-gray-500">
-                                <FaShoppingCart className="text-4xl text-gray-300" />
+                            <div className="flex flex-col items-center gap-2 px-5 py-10 text-slate-500">
+                                <FaShoppingCart className="text-4xl text-emerald-200" />
                                 <p>Your cart is empty</p>
                             </div>
                         ) : (
                             <>
-                                <ul className="max-h-80 overflow-y-auto divide-y divide-gray-100 px-5">
+                                <ul className="max-h-80 divide-y divide-slate-100 overflow-y-auto px-5">
                                     {cart.map(item => (
                                         <li key={item.id} className="flex items-center gap-3 py-4">
                                             <img
                                                 src={item.image}
                                                 alt={item.name}
-                                                className="w-16 h-16 flex-shrink-0 object-cover rounded-lg bg-gray-50 border border-gray-100"
+                                                className="h-16 w-16 flex-shrink-0 rounded-xl border border-emerald-950/5 bg-[#f7f8f3] object-cover"
                                             />
 
-                                            <div className="flex-1 min-w-0">
-                                                <h3 className="text-sm font-semibold text-gray-900 truncate">{item.name}</h3>
-                                                <p className="text-xs text-gray-500 mb-2">${item.price.toFixed(2)} each</p>
+                                            <div className="min-w-0 flex-1">
+                                                <h3 className="truncate text-sm font-semibold text-slate-900">{item.name}</h3>
+                                                <p className="mb-2 text-xs text-slate-500">${item.price.toFixed(2)} each</p>
 
-                                                <div className="inline-flex items-center border border-gray-200 rounded-lg">
+                                                <div className="inline-flex items-center rounded-lg border border-slate-200">
                                                     <button
                                                         type="button"
                                                         aria-label={`Decrease quantity of ${item.name}`}
-                                                        className="w-7 h-7 flex items-center justify-center text-gray-600 rounded-l-lg hover:bg-gray-100"
+                                                        className="flex h-7 w-7 items-center justify-center rounded-l-lg text-slate-600 hover:bg-emerald-50"
                                                         onClick={() => { handleQty(item.id, -1) }}
                                                     >
                                                         <FaMinus className="text-[10px]" />
                                                     </button>
-                                                    <span className="w-8 text-center text-sm font-medium text-gray-900">{item.qty}</span>
+                                                    <span className="w-8 text-center text-sm font-medium text-slate-900">{item.qty}</span>
                                                     <button
                                                         type="button"
                                                         aria-label={`Increase quantity of ${item.name}`}
-                                                        className="w-7 h-7 flex items-center justify-center text-gray-600 rounded-r-lg hover:bg-gray-100"
+                                                        className="flex h-7 w-7 items-center justify-center rounded-r-lg text-slate-600 hover:bg-emerald-50"
                                                         onClick={() => { handleQty(item.id, +1) }}
                                                     >
                                                         <FaPlus className="text-[10px]" />
@@ -117,26 +121,26 @@ const Header = () => {
                                                 <button
                                                     type="button"
                                                     aria-label={`Remove ${item.name}`}
-                                                    className="p-1 text-gray-400 hover:text-red-500 transition-colors"
+                                                    className="p-1 text-slate-400 transition-colors hover:text-rose-500"
                                                     onClick={() => { handleRemove(item.id) }}
                                                 >
                                                     <FaTrash className="text-sm" />
                                                 </button>
-                                                <p className="text-sm font-bold text-gray-900">${(item.price * item.qty).toFixed(2)}</p>
+                                                <p className="text-sm font-bold text-slate-900">${(item.price * item.qty).toFixed(2)}</p>
                                             </div>
                                         </li>
                                     ))}
                                 </ul>
 
-                                <div className="px-5 py-4 bg-gray-50 border-t border-gray-100">
+                                <div className="border-t border-slate-100 bg-[#f7f8f3] px-5 py-4">
                                     <div className="flex items-center justify-between mb-3">
-                                        <span className="text-gray-600">Total</span>
-                                        <span className="text-xl font-bold text-gray-900">${totalPrice}</span>
+                                        <span className="text-slate-600">Total</span>
+                                        <span className="text-xl font-bold text-emerald-950">${totalPrice}</span>
                                     </div>
                                     <button
                                         type="button"
                                         onClick={cleanCart}
-                                        className="w-full py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 hover:text-red-600 transition-colors"
+                                        className="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
                                     >
                                         Clear cart
                                     </button>
@@ -146,6 +150,7 @@ const Header = () => {
                     </div>
                 )}
 
+                </div>
             </div>
 
         </header>
