@@ -6,7 +6,7 @@ const App = () => {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-[#f7f8f3] px-4 py-8 sm:px-6 sm:py-12">
+      <main className="min-h-screen bg-gradient-to-br from-[#eef7ef] via-[#fffdf8] to-[#edf6f3] px-4 py-8 sm:px-6 sm:py-12">
         <div className="mx-auto max-w-7xl">
           <section className="mb-10 overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 px-6 py-10 text-white shadow-xl shadow-emerald-950/10 sm:px-10 sm:py-14">
             <div className="max-w-2xl">

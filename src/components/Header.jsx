@@ -40,7 +40,7 @@ const Header = () => {
     }
 
     return (
-        <header className="relative z-10 border-b border-emerald-950/10 bg-white/90 px-4 py-4 shadow-sm backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-50 border-b border-emerald-950/10 bg-white/50 px-4 py-4 shadow-sm backdrop-blur-md sm:px-6">
             <div className="mx-auto flex max-w-7xl items-center justify-between">
 
                 <a href="/" className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight text-emerald-950">
